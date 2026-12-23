@@ -1,44 +1,22 @@
-name: Validate and deploy
-
-on:
-  push:
-    branches: [main]
-
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-
-concurrency:
-  group: pages
-  cancel-in-progress: false
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Get the repository files
-        uses: actions/checkout@v7
-
-      - name: Check that index.html exists
-        run: |
-          if [ ! -f index.html ]; then
-            echo "index.html is missing"
-            exit 1
-          fi
-          echo "index.html found"
-
-      - name: Set up Pages
-        uses: actions/configure-pages@v6
-
-      - name: Upload the website
-        uses: actions/upload-pages-artifact@v5
-        with:
-          path: .
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Engineering – CI/CD Assignment</title>
+  <style>
+    body { margin: 0; padding: 12vh 24px; background: #fff; color: #111;
+           font-family: Georgia, serif; line-height: 1.6; }
+    main { max-width: 36rem; margin: 0 auto; }
+    h1 { font-size: 2rem; border-bottom: 3px solid #111; padding-bottom: 12px; }
+    .name { font-size: 1.4rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Web Engineering – CI/CD Assignment</h1>
+    <p class="name">YOUR FULL NAME</p>
+    <p>This page is checked and deployed by GitHub Actions to GitHub Pages whenever a change is pushed to the main branch.</p>
+  </main>
+</body>
+</html>
